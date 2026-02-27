@@ -7,7 +7,6 @@
  */
  function newRate(winnerRating, loserRating) {
 
-  // неверный ввод
   if (winnerRating < 0 || loserRating < 0) {
     return NaN;
   }
