@@ -5,51 +5,34 @@
  * @param {number} loserRating - рейтинг проигравшего
  * @returns {number} новый рейтинг победителя
  */
-function newRate(winnerRating, loserRating) {
+ function newRate(winnerRating, loserRating) {
 
-  if (winnerRating < 0 || loserRating < 0){
+  // неверный ввод
+  if (winnerRating < 0 || loserRating < 0) {
+    return NaN;
+  }
 
-    return 0;
-
-  } 
-
-  if (winnerRating === 0){
-
+  if (winnerRating === 0) {
     return Number(loserRating.toFixed(1));
+  }
 
-  } else if (loserRating === 0) {
-
+  if (loserRating === 0) {
     return Number(winnerRating.toFixed(1));
-
   }
 
-  const difference = winnerRating - loserRating;
-  let newRating;
+  const diff = winnerRating - loserRating;
 
-  if (difference >= 0) {
+  if (diff >= 0) {
+    const result =
+      diff <= 2 ? winnerRating + 2 :
+      diff < 20 ? winnerRating + 1 :
+      winnerRating;
 
-    if (difference <= 2) {
-
-      newRating = winnerRating + 2;
-
-    }else if (difference < 20) {
-
-      newRating = winnerRating + 1;
-
-    } 
-    else {
-
-      newRating = winnerRating;
-
-    } 
-
-  } else {
-
-    const bonus = (loserRating - winnerRating + 5) / 3;
-    newRating = winnerRating + bonus;
+    return Number(result.toFixed(1));
   }
 
-  return Number(newRating.toFixed(1));
+  const result = winnerRating + (loserRating - winnerRating + 5) / 3;
+  return Number(result.toFixed(1));
 }
 
 console.log(newRate(130, 110)); 
